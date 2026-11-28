@@ -404,6 +404,244 @@ def _build_motorcycle(seed: int) -> trimesh.Trimesh:
     return trimesh.util.concatenate(parts)
 
 
+def _build_book(seed: int) -> trimesh.Trimesh:
+    """Build an ornate leather-bound hardcover book with pages, spine ribs, corner brackets & bookmark ribbon."""
+    parts: list[trimesh.Trimesh] = []
+
+    # 1. Inner pages block
+    pages = trimesh.creation.box(extents=[1.08, 0.22, 1.50])
+    pages.apply_translation([0.05, 0.0, 0.0])
+    parts.append(pages)
+
+    # 2. Hardcover boards (front and back)
+    for y_side in (-0.125, 0.125):
+        cover = trimesh.creation.box(extents=[1.22, 0.026, 1.58])
+        cover.apply_translation([-0.01, y_side, 0.0])
+        parts.append(cover)
+
+    # 3. Rounded leather spine along the -X edge (aligned with Z axis)
+    spine = trimesh.creation.cylinder(radius=0.138, height=1.58, sections=18)
+    spine.apply_translation([-0.61, 0.0, 0.0])
+    parts.append(spine)
+
+    # Spine decorative ribs
+    for z_rib in np.linspace(-0.62, 0.62, 5):
+        rib = trimesh.creation.cylinder(radius=0.150, height=0.045, sections=16)
+        rib.apply_translation([-0.61, 0.0, float(z_rib)])
+        parts.append(rib)
+
+    # 4. Front cover ornate plaque / cartouche & diamond gem
+    plaque = trimesh.creation.box(extents=[0.55, 0.016, 0.82])
+    plaque.apply_translation([0.04, 0.142, 0.0])
+    parts.append(plaque)
+
+    gem = trimesh.creation.icosphere(subdivisions=1, radius=0.08)
+    gem.apply_scale([1.0, 0.35, 1.0])
+    gem.apply_translation([0.04, 0.155, 0.0])
+    parts.append(gem)
+
+    # 5. Brass corner brackets (front and back, 4 corners each)
+    for y_sign in (-1.0, 1.0):
+        for z_sign in (-1.0, 1.0):
+            corner = trimesh.creation.box(extents=[0.14, 0.038, 0.14])
+            corner.apply_translation([0.53, y_sign * 0.125, z_sign * 0.72])
+            parts.append(corner)
+
+    # 6. Silk bookmark ribbon extending out bottom (-Z)
+    parts.append(_beam_between([0.0, 0.06, -0.74], [0.06, -0.05, -0.88], radius=0.018))
+    parts.append(_beam_between([0.06, -0.05, -0.88], [0.12, -0.16, -0.96], radius=0.018))
+    ribbon_tip = _y_cone(radius=0.038, height=0.07, sections=8)
+    ribbon_tip.apply_translation([0.14, -0.19, -0.99])
+    parts.append(ribbon_tip)
+
+    return trimesh.util.concatenate(parts)
+
+
+def _build_pen(seed: int) -> trimesh.Trimesh:
+    """Build an executive luxury fountain/ballpoint pen with barrel, grip, nib & pocket clip."""
+    parts: list[trimesh.Trimesh] = []
+
+    # 1. Main barrel body (cylinder along Y)
+    barrel = _y_cylinder(radius=0.082, height=0.95, sections=20)
+    barrel.apply_translation([0.0, 0.22, 0.0])
+    parts.append(barrel)
+
+    # Barrel end finial
+    finial = _y_cone(radius=0.082, height=0.14, sections=16)
+    finial.apply_translation([0.0, 0.76, 0.0])
+    parts.append(finial)
+
+    # 2. Central metallic accent bands
+    for y_ring in (-0.26, -0.29):
+        ring = trimesh.creation.torus(major_radius=0.088, minor_radius=0.014, major_sections=20, minor_sections=8)
+        ring.apply_transform(trimesh.transformations.rotation_matrix(np.pi / 2, [1, 0, 0]))
+        ring.apply_translation([0.0, y_ring, 0.0])
+        parts.append(ring)
+
+    # 3. Ergonomic grip section
+    grip = _y_cylinder(radius=0.072, height=0.48, sections=18)
+    grip.apply_translation([0.0, -0.54, 0.0])
+    parts.append(grip)
+
+    for y_groove in (-0.42, -0.54, -0.66):
+        groove = trimesh.creation.torus(major_radius=0.074, minor_radius=0.008, major_sections=16, minor_sections=6)
+        groove.apply_transform(trimesh.transformations.rotation_matrix(np.pi / 2, [1, 0, 0]))
+        groove.apply_translation([0.0, y_groove, 0.0])
+        parts.append(groove)
+
+    # 4. Front tapered cone & Fountain Pen Nib
+    front_cone = trimesh.creation.cone(radius=0.072, height=0.22, sections=16)
+    front_cone.apply_transform(trimesh.transformations.rotation_matrix(np.pi / 2, [1, 0, 0]))
+    front_cone.apply_translation([0.0, -0.89, 0.0])
+    parts.append(front_cone)
+
+    nib = trimesh.creation.box(extents=[0.052, 0.22, 0.012])
+    nib.apply_translation([0.0, -1.06, 0.0])
+    parts.append(nib)
+
+    tip = trimesh.creation.icosphere(subdivisions=1, radius=0.016)
+    tip.apply_translation([0.0, -1.17, 0.0])
+    parts.append(tip)
+
+    # 5. Pen Cap (positioned posted on barrel)
+    cap = _y_cylinder(radius=0.094, height=0.72, sections=20)
+    cap.apply_translation([0.0, 0.62, 0.0])
+    parts.append(cap)
+
+    crown = trimesh.creation.icosphere(subdivisions=2, radius=0.094)
+    crown.apply_scale([1.0, 0.55, 1.0])
+    crown.apply_translation([0.0, 0.98, 0.0])
+    parts.append(crown)
+
+    # 6. Clip band and sleek pocket clip
+    clip_ring = trimesh.creation.torus(major_radius=0.096, minor_radius=0.012, major_sections=20, minor_sections=8)
+    clip_ring.apply_transform(trimesh.transformations.rotation_matrix(np.pi / 2, [1, 0, 0]))
+    clip_ring.apply_translation([0.0, 0.94, 0.0])
+    parts.append(clip_ring)
+
+    parts.append(_beam_between([0.0, 0.94, 0.108], [0.0, 0.40, 0.114], radius=0.015))
+    clasp = trimesh.creation.icosphere(subdivisions=1, radius=0.026)
+    clasp.apply_translation([0.0, 0.40, 0.114])
+    parts.append(clasp)
+
+    return trimesh.util.concatenate(parts)
+
+
+def _build_car(seed: int) -> trimesh.Trimesh:
+    """Build a sleek aerodynamic sports car coupe with wheels, cabin, splitter, and rear wing."""
+    parts: list[trimesh.Trimesh] = []
+
+    # 1. Main lower chassis
+    chassis = trimesh.creation.box(extents=[2.55, 0.30, 1.18])
+    chassis.apply_translation([0.0, 0.14, 0.0])
+    parts.append(chassis)
+
+    # Front hood slope
+    hood = trimesh.creation.box(extents=[0.92, 0.16, 1.12])
+    hood.apply_translation([0.84, 0.23, 0.0])
+    parts.append(hood)
+
+    # Rear trunk deck
+    trunk = trimesh.creation.box(extents=[0.72, 0.18, 1.10])
+    trunk.apply_translation([-0.90, 0.24, 0.0])
+    parts.append(trunk)
+
+    # 2. Cockpit / Cabin / Greenhouse
+    cabin = trimesh.creation.box(extents=[1.22, 0.32, 0.94])
+    cabin.apply_translation([-0.06, 0.45, 0.0])
+    parts.append(cabin)
+
+    # Slanted front windshield
+    windshield = trimesh.creation.box(extents=[0.38, 0.24, 0.88])
+    windshield.apply_transform(trimesh.transformations.rotation_matrix(-0.58, [0, 0, 1]))
+    windshield.apply_translation([0.54, 0.38, 0.0])
+    parts.append(windshield)
+
+    # Slanted rear fastback window
+    rear_win = trimesh.creation.box(extents=[0.42, 0.22, 0.88])
+    rear_win.apply_transform(trimesh.transformations.rotation_matrix(0.52, [0, 0, 1]))
+    rear_win.apply_translation([-0.66, 0.40, 0.0])
+    parts.append(rear_win)
+
+    roof = trimesh.creation.box(extents=[0.82, 0.045, 0.88])
+    roof.apply_translation([-0.08, 0.62, 0.0])
+    parts.append(roof)
+
+    # 3. 4 Wheels (Tires, Rims, Hubs, Spokes)
+    wheel_coords = [
+        (0.78, -0.04, 0.60),   # Front Left
+        (0.78, -0.04, -0.60),  # Front Right
+        (-0.78, -0.04, 0.60),  # Rear Left
+        (-0.78, -0.04, -0.60), # Rear Right
+    ]
+    for wx, wy, wz in wheel_coords:
+        tire = trimesh.creation.torus(major_radius=0.23, minor_radius=0.068, major_sections=28, minor_sections=12)
+        tire.apply_translation([wx, wy, wz])
+        parts.append(tire)
+
+        rim = trimesh.creation.cylinder(radius=0.17, height=0.12, sections=16)
+        rim.apply_translation([wx, wy, wz])
+        parts.append(rim)
+
+        hub = trimesh.creation.icosphere(subdivisions=1, radius=0.055)
+        hub.apply_translation([wx, wy, wz + (0.07 if wz > 0 else -0.07)])
+        parts.append(hub)
+
+        for i in range(5):
+            ang = (i / 5.0) * np.pi * 2.0
+            dx, dy = np.cos(ang) * 0.14, np.sin(ang) * 0.14
+            spoke = _beam_between([wx, wy, wz], [wx + dx, wy + dy, wz], radius=0.016, sections=6)
+            parts.append(spoke)
+
+    # 4. Front End: Splitter, Grille, Headlights
+    splitter = trimesh.creation.box(extents=[0.18, 0.04, 1.20])
+    splitter.apply_translation([1.32, -0.02, 0.0])
+    parts.append(splitter)
+
+    grille = trimesh.creation.box(extents=[0.06, 0.12, 0.62])
+    grille.apply_translation([1.30, 0.12, 0.0])
+    parts.append(grille)
+
+    for z_hl in (-0.42, 0.42):
+        hl = trimesh.creation.icosphere(subdivisions=2, radius=0.082)
+        hl.apply_scale([0.5, 0.75, 1.25])
+        hl.apply_translation([1.26, 0.22, z_hl])
+        parts.append(hl)
+
+    # 5. Rear End: Diffuser, Taillight bar, Dual exhaust tips
+    diffuser = trimesh.creation.box(extents=[0.16, 0.06, 1.08])
+    diffuser.apply_translation([-1.28, 0.0, 0.0])
+    parts.append(diffuser)
+
+    tail_light = trimesh.creation.box(extents=[0.05, 0.07, 0.98])
+    tail_light.apply_translation([-1.28, 0.24, 0.0])
+    parts.append(tail_light)
+
+    for z_ex in (-0.28, 0.28):
+        ex = trimesh.creation.cylinder(radius=0.042, height=0.14, sections=12)
+        ex.apply_transform(trimesh.transformations.rotation_matrix(np.pi / 2, [0, 1, 0]))
+        ex.apply_translation([-1.32, 0.04, z_ex])
+        parts.append(ex)
+
+    # 6. Aerodynamic Rear Wing / Spoiler
+    wing = trimesh.creation.box(extents=[0.24, 0.035, 1.05])
+    wing.apply_translation([-1.18, 0.50, 0.0])
+    parts.append(wing)
+
+    for z_strut in (-0.32, 0.32):
+        parts.append(_beam_between([-1.14, 0.32, z_strut], [-1.18, 0.49, z_strut], radius=0.016))
+
+    # 7. Side Mirrors
+    for z_sign in (-1.0, 1.0):
+        mirror = trimesh.creation.icosphere(subdivisions=1, radius=0.06)
+        mirror.apply_scale([1.3, 0.8, 0.8])
+        mirror.apply_translation([0.28, 0.38, z_sign * 0.58])
+        parts.append(mirror)
+        parts.append(_beam_between([0.28, 0.34, z_sign * 0.48], [0.28, 0.38, z_sign * 0.58], radius=0.014))
+
+    return trimesh.util.concatenate(parts)
+
+
 def _build_procedural_totem(seed: int) -> trimesh.Trimesh:
     """Build an architectural sci-fi / fantasy totem for general prompts."""
     rng = np.random.default_rng(seed)
@@ -427,7 +665,10 @@ def _build_procedural_totem(seed: int) -> trimesh.Trimesh:
 
 
 _PROMPT_BUILDERS: list[tuple[tuple[str, ...], Callable[[int], trimesh.Trimesh]]] = [
-    (("yamaha", "rx100", "rx 100", "rx-100", "motorcycle", "motorbike", "bike"), _build_motorcycle),
+    (("book", "tome", "grimoire", "journal", "notebook", "novel", "textbook", "diary", "manuscript", "hardcover"), _build_book),
+    (("pen", "fountain pen", "ballpoint", "quill", "stylus", "pencil", "marker", "ink pen"), _build_pen),
+    (("motorcycle", "motorcyle", "yamaha", "rx100", "rx 100", "rx-100", "motorbike", "bike", "chopper", "scooter", "moped", "two-wheeler"), _build_motorcycle),
+    (("car", "automobile", "sedan", "coupe", "sports car", "supercar", "hypercar", "vehicle", "taxi", "convertible", "hatchback", "racecar", "race car"), _build_car),
     (("sword", "broadsword", "blade", "katana", "dagger", "sabre", "hilt"), _build_broadsword),
     (("crystal", "gem", "sapphire", "quartz", "shard", "rock"), _build_crystal_cluster),
     (("shield", "buckler", "aegis"), _build_shield),
