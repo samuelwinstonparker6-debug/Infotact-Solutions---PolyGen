@@ -212,18 +212,36 @@ class Llama3CharacterEngine:
         """Provides an authentic, character-rich response from Artificer Nova."""
         lower = text.lower()
 
-        if any(w in lower for w in ("sword", "blade", "broadsword", "dagger", "weapon")):
+        if any(w in lower for w in ("book", "tome", "grimoire", "journal", "novel", "manuscript", "hardcover")):
             reply = (
-                "Ah, a warrior's weapon! I can already see the silhouette—a mastercrafted blade balanced for combat, "
-                "with intricate fullers and an ornate guard. Let's hammer the steel and embed the gem in the forge!"
+                "An ancient repository of lore! I'll bind rich leather boards with a curved ribbed spine, "
+                "ornate brass corner brackets, a front cartouche with a faceted gem, and a silk bookmark ribbon."
             )
-            refined = "A rusted, medieval broadsword with a glowing blue sapphire in the hilt and double-edged steel blade"
-        elif any(w in lower for w in ("bike", "motorcycle", "rx 100", "rx100", "yamaha", "vehicle")):
+            refined = "An ornate leather-bound hardcover book with ribbed spine, brass corner protectors, and silk bookmark ribbon"
+        elif any(w in lower for w in ("pen", "fountain pen", "quill", "ballpoint", "pencil", "stylus")):
+            reply = (
+                "The instrument of design and scholarship! I'll sculpt an executive fountain pen with polished metallic barrel, "
+                "dual accent rings, ergonomic grip section, engraved gold nib, and a pocket clip."
+            )
+            refined = "An executive luxury fountain pen with polished lacquered barrel, gold nib, metallic center rings, and pocket clip"
+        elif any(w in lower for w in ("motorcycle", "motorcyle", "bike", "rx 100", "rx100", "yamaha", "motorbike", "chopper")):
             reply = (
                 "Nothing beats the roar of classic two-stroke engineering! I'll shape the iconic chrome exhaust, tear-drop fuel tank, "
                 "and spoked wheels with authentic 1990s Japanese motorcycle proportions."
             )
             refined = "Classic 1990s Yamaha RX 100 two-stroke motorcycle with chrome exhaust, teardrop fuel tank, and spoked wheels"
+        elif any(w in lower for w in ("car", "automobile", "sedan", "coupe", "supercar", "sports car", "vehicle")):
+            reply = (
+                "Speed, precision, and aerodynamic finesse! I'll construct a high-performance GT sports car featuring a sleek fastback cabin, "
+                "spoked alloy rims with low-profile tires, aerodynamic front splitter, quad headlights, and an aggressive rear wing spoiler."
+            )
+            refined = "A sleek aerodynamic sports car coupe with fastback roof, spoked alloy wheels, front splitter, and rear wing spoiler"
+        elif any(w in lower for w in ("sword", "blade", "broadsword", "dagger", "weapon")):
+            reply = (
+                "Ah, a warrior's weapon! I can already see the silhouette—a mastercrafted blade balanced for combat, "
+                "with intricate fullers and an ornate guard. Let's hammer the steel and embed the gem in the forge!"
+            )
+            refined = "A rusted, medieval broadsword with a glowing blue sapphire in the hilt and double-edged steel blade"
         elif any(w in lower for w in ("shield", "armor", "defense", "plate")):
             reply = (
                 "A sturdy bastion for battle! I'll craft a curved heater shield reinforced with heavy iron rims and a polished central boss."
