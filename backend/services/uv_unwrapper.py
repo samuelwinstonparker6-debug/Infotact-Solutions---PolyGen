@@ -104,3 +104,4 @@ class MeshUVUnwrapper:
             u = norm_v[:, 0] * 0.5 + norm_v[:, 2] * 0.5
             v = norm_v[:, 1]
             return np.column_stack((np.clip(u, 0.0, 1.0), np.clip(v, 0.0, 1.0))).astype(np.float32)
+
