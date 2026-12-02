@@ -10,3 +10,8 @@
 - Documented structured JSON output constraints for character geometry parameters.
 - Added fallback handling notes for malformed or partial LLM responses.
 
+
+## 2026-12-02 - UV Unwrapping Seam Placement
+- Recorded trimesh UV unwrapping seam heuristics to minimize texture stretching.
+- Verified vt coordinate bounds remain normalized within [0, 1].
+
