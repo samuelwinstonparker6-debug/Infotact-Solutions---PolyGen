@@ -15,3 +15,8 @@
 - Recorded trimesh UV unwrapping seam heuristics to minimize texture stretching.
 - Verified vt coordinate bounds remain normalized within [0, 1].
 
+
+## 2026-12-03 - ControlNet Texture Alignment
+- Benchmarked flat texture generation latency and UV-space alignment accuracy.
+- Documented recommended guidance scale settings for clean albedo maps.
+
