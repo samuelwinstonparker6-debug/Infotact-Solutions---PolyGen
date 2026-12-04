@@ -153,3 +153,4 @@ class TextureGenerationPipeline:
             roughness = np.clip(arr * 0.6 + 120.0, 0, 255).astype(np.uint8)
 
         return Image.fromarray(roughness, mode="L")
+
