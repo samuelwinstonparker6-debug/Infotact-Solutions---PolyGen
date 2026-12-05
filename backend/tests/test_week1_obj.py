@@ -56,3 +56,42 @@ def test_generate_yamaha_rx100_obj():
     assert data["vertex_count"] > 500
     assert data["face_count"] > 500
 
+
+def test_generate_book_obj():
+    res = client.post("/api/generate", json={"prompt": "Hardcover book with silk ribbon"})
+    assert res.status_code == 200
+    data = res.json()
+    assert data["obj_filename"].endswith(".obj")
+    assert "book" in data["obj_filename"].lower()
+    assert data["vertex_count"] >= 300
+    assert data["face_count"] >= 600
+
+
+def test_generate_pen_obj():
+    res = client.post("/api/generate", json={"prompt": "Fountain pen with gold nib"})
+    assert res.status_code == 200
+    data = res.json()
+    assert data["obj_filename"].endswith(".obj")
+    assert "pen" in data["obj_filename"].lower()
+    assert data["vertex_count"] >= 1000
+    assert data["face_count"] >= 2000
+
+
+def test_generate_car_obj():
+    res = client.post("/api/generate", json={"prompt": "Sports car with rear wing"})
+    assert res.status_code == 200
+    data = res.json()
+    assert data["obj_filename"].endswith(".obj")
+    assert "car" in data["obj_filename"].lower()
+    assert data["vertex_count"] >= 2000
+    assert data["face_count"] >= 4000
+
+
+def test_generate_motorcycle_with_typo():
+    res = client.post("/api/generate", json={"prompt": "a motorcyle with chrome pipes"})
+    assert res.status_code == 200
+    data = res.json()
+    assert data["obj_filename"].endswith(".obj")
+    assert data["vertex_count"] > 500
+
+
