@@ -45,3 +45,8 @@
 - Documented voice activity detection thresholds and push-to-talk fallback behavior.
 - Verified UI feedback indicators during active speech capture and transcription.
 
+
+## 2026-12-05 - OBJ Export Regression Tests
+- Added regression assertions for vertex positions, face indices, and UV coordinate presence.
+- Verified generated OBJ files load cleanly without degenerate faces.
+
