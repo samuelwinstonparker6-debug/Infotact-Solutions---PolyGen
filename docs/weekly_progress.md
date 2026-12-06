@@ -25,3 +25,8 @@
 - Completed end-to-end integration of mesh generation, UV unwrapping, and texturing.
 - Prepared test fixtures for Week 4 export and frontend rendering checks.
 
+
+## 2026-12-06 - Export Verification Checklist
+- Defined validation criteria for exported OBJ/GLB assets including vertex count and UVs.
+- Verified compatibility with standard Three.js GLTFLoader and OBJLoader.
+
