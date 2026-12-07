@@ -72,3 +72,4 @@ def test_rendering_validation_uv_unwrapping_and_textures(tmp_path):
     assert diffuse_file.exists() and diffuse_file.stat().st_size > 1000
     assert normal_file.exists() and normal_file.stat().st_size > 1000
     assert roughness_file.exists() and roughness_file.stat().st_size > 1000
+
