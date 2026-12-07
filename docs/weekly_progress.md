@@ -30,3 +30,8 @@
 - Defined validation criteria for exported OBJ/GLB assets including vertex count and UVs.
 - Verified compatibility with standard Three.js GLTFLoader and OBJLoader.
 
+
+## 2026-12-07 - Texture Audit Coverage
+- Expanded texture audit notes for low-contrast and high-frequency surface prompts.
+- Confirmed automated test assertions cover output dimensions and color channels.
+
