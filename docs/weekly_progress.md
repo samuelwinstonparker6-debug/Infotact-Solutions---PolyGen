@@ -35,3 +35,8 @@
 - Expanded texture audit notes for low-contrast and high-frequency surface prompts.
 - Confirmed automated test assertions cover output dimensions and color channels.
 
+
+## 2026-12-08 - Frontend Viewport Sync
+- Documented React state synchronization between prompt controls and the 3D canvas.
+- Noted loading state transitions and error boundary handling for asset fetches.
+
