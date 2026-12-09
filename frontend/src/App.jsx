@@ -16,8 +16,11 @@ import VoiceCopilot from './components/VoiceCopilot'
 import MidProjectAudit from './components/MidProjectAudit'
 
 const SAMPLE_PROMPTS = [
-  'A rusted, medieval broadsword with a glowing blue sapphire in the hilt',
+  'An ornate leather-bound hardcover book with ribbed spine and bookmark',
+  'An executive luxury fountain pen with metallic barrel and gold nib',
   'Classic 1990s Yamaha RX 100 two-stroke motorcycle',
+  'A sleek aerodynamic sports car coupe with rear wing spoiler and alloy wheels',
+  'A rusted, medieval broadsword with a glowing blue sapphire in the hilt',
   'A glowing cluster of hexagonal sapphire crystals on dark stone',
   'A heavy iron-banded medieval treasure chest',
   'A domed knight shield with central boss',
