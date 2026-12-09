@@ -50,3 +50,8 @@
 - Added regression assertions for vertex positions, face indices, and UV coordinate presence.
 - Verified generated OBJ files load cleanly without degenerate faces.
 
+
+## 2026-12-09 - App.jsx Preview Lifecycle
+- Documented React state transitions between asset generation requests and 3D preview updates.
+- Verified clean disposal of previous Three.js geometries on new generation.
+
