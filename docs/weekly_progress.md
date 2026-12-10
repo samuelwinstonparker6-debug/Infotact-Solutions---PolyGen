@@ -40,3 +40,8 @@
 - Documented React state synchronization between prompt controls and the 3D canvas.
 - Noted loading state transitions and error boundary handling for asset fetches.
 
+
+## 2026-12-10 - VoiceCopilot Interaction Flow
+- Documented voice activity detection thresholds and push-to-talk fallback behavior.
+- Verified UI feedback indicators during active speech capture and transcription.
+
