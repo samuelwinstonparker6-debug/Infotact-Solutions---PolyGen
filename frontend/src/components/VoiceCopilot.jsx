@@ -15,8 +15,11 @@ import {
 } from 'lucide-react'
 
 const VOICE_PRESETS = [
-  'Can you forge a rusted medieval broadsword with a glowing blue sapphire in the hilt?',
+  'Can you craft an ornate leather-bound hardcover book with gold leaf pages and bookmark?',
+  'Design an executive luxury fountain pen with polished metal barrel and gold nib.',
   'Build a classic 1990s Yamaha RX 100 two-stroke motorcycle with chrome exhaust and spoke wheels.',
+  'Forge a sleek aerodynamic GT sports car with spoked alloy wheels and rear wing spoiler.',
+  'Can you forge a rusted medieval broadsword with a glowing blue sapphire in the hilt?',
   'Create a glowing cluster of hexagonal sapphire crystals on volcanic dark stone.',
   'Make a heavy iron-banded medieval treasure chest with aged brass fittings.',
   'Design an agile futuristic sci-fi reconnaissance drone with glowing neon sensor visor.',
